@@ -17,6 +17,9 @@ First stable release. No functional change compared to 0.2.6.
   attributes on Home Assistant 2026.11+, Hassfest, HACS validation and a pytest
   suite in CI.
 - README no longer refers to v0.1.
+- The manifest sets `categories` (`climate.heat_pumps_air_conditioning`) for the
+  Home Assistant Marketplace.
+- The HACS and Hassfest workflows also run daily.
 
 ## [0.2.6] - 2026-12-07
 
