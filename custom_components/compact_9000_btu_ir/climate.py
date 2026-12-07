@@ -41,6 +41,13 @@ from .ir import Compact9000BtuValidationError, async_send_compact_9000_btu, buil
 
 PARALLEL_UPDATES = 1
 
+# Home Assistant 2026.11 renamed the climate temperature attributes to
+# native_*; the old names are deprecated and stop working in 2027.11. Support
+# both so the integration keeps loading on older releases.
+# TODO: remove the fallback branches once the minimum Home Assistant version in
+# hacs.json is 2026.11 or newer.
+_NATIVE_TEMPERATURE = hasattr(ClimateEntity, "native_target_temperature")
+
 HVAC_TO_MODE = {
     HVACMode.AUTO: "auto",
     HVACMode.COOL: "cool",
@@ -83,7 +90,10 @@ class Compact9000BtuClimate(RestoreEntity, ClimateEntity):
         | ClimateEntityFeature.TURN_OFF
         | ClimateEntityFeature.TURN_ON
     )
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    if _NATIVE_TEMPERATURE:
+        _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
+    else:
+        _attr_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_min_temp = TEMP_MIN_C
     _attr_max_temp = TEMP_MAX_C
     _attr_target_temperature_step = 1.0
@@ -110,7 +120,7 @@ class Compact9000BtuClimate(RestoreEntity, ClimateEntity):
         self._attr_hvac_mode = HVACMode.OFF
         self._last_on_hvac_mode = HVACMode.COOL
         self._attr_hvac_action = HVACAction.OFF
-        self._attr_target_temperature = 24
+        self._target_temp = 24
         self._attr_fan_mode = FAN_HIGH
         self._attr_swing_mode = SWING_OFF
 
@@ -132,7 +142,7 @@ class Compact9000BtuClimate(RestoreEntity, ClimateEntity):
 
         restored_temperature = last_state.attributes.get(ATTR_TEMPERATURE)
         if isinstance(restored_temperature, (int, float)):
-            self._attr_target_temperature = int(round(restored_temperature))
+            self._target_temp = int(round(restored_temperature))
 
         restored_fan = last_state.attributes.get(ATTR_FAN_MODE)
         if restored_fan in self.fan_modes:
@@ -155,10 +165,19 @@ class Compact9000BtuClimate(RestoreEntity, ClimateEntity):
         """Return the currently assumed HVAC action."""
         return self._attr_hvac_action
 
-    @property
-    def target_temperature(self) -> int:
-        """Return the currently assumed target temperature."""
-        return self._attr_target_temperature
+    if _NATIVE_TEMPERATURE:
+
+        @property
+        def native_target_temperature(self) -> int:
+            """Return the currently assumed target temperature."""
+            return self._target_temp
+
+    else:
+
+        @property
+        def target_temperature(self) -> int:
+            """Return the currently assumed target temperature."""
+            return self._target_temp
 
     @property
     def fan_mode(self) -> str:
@@ -197,7 +216,7 @@ class Compact9000BtuClimate(RestoreEntity, ClimateEntity):
         """Set target temperature and send the full IR state."""
         if (temperature := kwargs.get(ATTR_TEMPERATURE)) is None:
             return
-        self._attr_target_temperature = int(round(float(temperature)))
+        self._target_temp = int(round(float(temperature)))
         if self._attr_hvac_mode == HVACMode.OFF:
             self._attr_hvac_mode = self._last_on_hvac_mode
         self._apply_mode_constraints()
@@ -245,7 +264,7 @@ class Compact9000BtuClimate(RestoreEntity, ClimateEntity):
             state = build_state(
                 power=hvac_mode != HVACMode.OFF,
                 mode=mode,
-                temperature=int(self._attr_target_temperature or 24),
+                temperature=int(self._target_temp or 24),
                 fan=HA_FAN_TO_PROTOCOL[self._attr_fan_mode or FAN_HIGH],
                 swing=self._attr_swing_mode == SWING_VERTICAL,
                 temperature_unit=TEMP_UNIT_CELSIUS,

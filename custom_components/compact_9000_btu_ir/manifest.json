@@ -19,5 +19,5 @@
   "iot_class": "assumed_state",
   "issue_tracker": "https://github.com/mastertape/compact-9000-btu-ir/issues",
   "single_config_entry": true,
-  "version": "0.2.5"
+  "version": "0.2.6"
 }

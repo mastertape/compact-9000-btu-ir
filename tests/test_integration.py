@@ -64,3 +64,26 @@ async def test_setup_creates_climate_and_unloads(hass, emitter: FakeEmitter) -> 
 
     assert await hass.config_entries.async_unload(entry.entry_id)
     assert entry.state is ConfigEntryState.NOT_LOADED
+
+
+async def test_climate_reports_target_temperature(hass, emitter: FakeEmitter) -> None:
+    """The assumed target temperature is exposed and follows set_temperature."""
+    entry = MockConfigEntry(
+        domain=DOMAIN, unique_id=DOMAIN, data={"entity_id": emitter.entity_id}
+    )
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    state = hass.states.get("climate.compact_9000_btu_ir")
+    assert state.attributes["temperature"] == 24
+
+    await hass.services.async_call(
+        "climate",
+        "set_temperature",
+        {"entity_id": "climate.compact_9000_btu_ir", "temperature": 20},
+        blocking=True,
+    )
+    state = hass.states.get("climate.compact_9000_btu_ir")
+    assert state.attributes["temperature"] == 20
+    assert len(emitter.sent) == 1
