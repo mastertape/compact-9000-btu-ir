@@ -9,3 +9,4 @@ htmlcov/
 .storage/
 home-assistant.log*
 tmp/
+.venv/

@@ -540,11 +540,9 @@ and receivers; model-specific Compact 9000 BTU behavior belongs here.
 
 ## Tests
 
-The file `tests/test_compact_9000_btu_ir.py` is a small developer test suite
-for the reverse-engineered protocol helpers. It is not loaded by Home Assistant
-and is not part of the runtime integration.
+The tests under `tests/` are developer tests and are not loaded by Home
+Assistant. They use `pytest-homeassistant-custom-component` and run in CI.
 
-The tests protect the captured protocol behavior while the project evolves.
 They currently cover:
 
 - 9-byte hex frame parsing and checksum validation
@@ -552,11 +550,15 @@ They currently cover:
 - mode, fan, swing, and timer encoding
 - raw timing generation for Home Assistant infrared sends
 - decoding helpers for future receiver-side state sync
+- the UI config flow (the form must be serializable), the single-entry limit,
+  and setting up and unloading the climate entity
 
-They can be run locally with:
+Run them locally with Python 3.14:
 
 ```bash
-python3 tests/test_compact_9000_btu_ir.py
+python3.14 -m venv .venv
+.venv/bin/pip install -r requirements_test.txt
+.venv/bin/python -m pytest
 ```
 
 ## License And Trademarks

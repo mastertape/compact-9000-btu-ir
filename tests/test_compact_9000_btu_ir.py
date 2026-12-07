@@ -1,57 +1,23 @@
 """Tests for Compact 9000 BTU IR capture helpers."""
 
-import importlib.util
-import sys
-import types
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-PACKAGE_NAME = "custom_components.compact_9000_btu_ir"
-PACKAGE_PATH = ROOT / "custom_components" / "compact_9000_btu_ir"
-
-package = types.ModuleType(PACKAGE_NAME)
-package.__path__ = [str(PACKAGE_PATH)]
-sys.modules.setdefault(PACKAGE_NAME, package)
-
-infrared_protocols = types.ModuleType("infrared_protocols")
-commands = types.ModuleType("infrared_protocols.commands")
-
-
-class Command:
-    """Minimal test stub for infrared_protocols.commands.Command."""
-
-    def __init__(self, *, modulation: int, repeat_count: int = 0) -> None:
-        self.modulation = modulation
-        self.repeat_count = repeat_count
-
-
-commands.Command = Command
-sys.modules.setdefault("infrared_protocols", infrared_protocols)
-sys.modules.setdefault("infrared_protocols.commands", commands)
-
-const_spec = importlib.util.spec_from_file_location(
-    f"{PACKAGE_NAME}.const", PACKAGE_PATH / "const.py"
+from custom_components.compact_9000_btu_ir import ir
+from custom_components.compact_9000_btu_ir.ir import (
+    Compact9000BtuCommand,
+    Compact9000BtuValidationError,
+    build_max_cool_state,
+    build_state,
+    calc_checksum,
+    decode_state,
+    decode_timings,
+    encode_timings,
+    format_state,
+    parse_hex_code,
+    valid_checksum,
 )
-const = importlib.util.module_from_spec(const_spec)
-sys.modules[f"{PACKAGE_NAME}.const"] = const
-const_spec.loader.exec_module(const)
 
-ir_spec = importlib.util.spec_from_file_location(f"{PACKAGE_NAME}.ir", PACKAGE_PATH / "ir.py")
-ir = importlib.util.module_from_spec(ir_spec)
-sys.modules[f"{PACKAGE_NAME}.ir"] = ir
-ir_spec.loader.exec_module(ir)
-
-Compact9000BtuCommand = ir.Compact9000BtuCommand
-Compact9000BtuValidationError = ir.Compact9000BtuValidationError
-build_max_cool_state = ir.build_max_cool_state
-build_state = ir.build_state
-calc_checksum = ir.calc_checksum
-decode_state = ir.decode_state
-decode_timings = ir.decode_timings
-encode_timings = ir.encode_timings
-format_state = ir.format_state
-parse_hex_code = ir.parse_hex_code
-valid_checksum = ir.valid_checksum
+PACKAGE_PATH = Path(ir.__file__).parent
 
 
 def test_parse_hex_accepts_known_frame() -> None:

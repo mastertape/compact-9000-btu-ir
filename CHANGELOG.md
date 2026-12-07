@@ -6,6 +6,24 @@ This project follows a simple Keep a Changelog-style format.
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-12-07
+
+### Changed
+
+- The manifest now follows the current Home Assistant and HACS standards:
+  `infrared` is a hard dependency instead of an after-dependency, and the
+  `connectivity` key is set to `infrared`.
+- Removed the `infrared-protocols` requirement. Home Assistant ships and pins
+  this library with its `infrared` integration, so the unpinned custom
+  requirement could conflict with it.
+- Replaced the truncated `LICENSE` text with the complete Apache 2.0 license so
+  that GitHub and HACS can identify it.
+
+### Added
+
+- `pytest` setup with `pytest-homeassistant-custom-component`, a CI test
+  workflow, and tests for the config flow, setup and unload.
+
 ## [0.2.4] - 2026-06-30
 
 ### Fixed
