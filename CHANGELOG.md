@@ -6,6 +6,20 @@ This project follows a simple Keep a Changelog-style format.
 
 ## [Unreleased]
 
+## [0.2.6] - 2026-12-07
+
+### Fixed
+
+- The climate entity no longer uses the deprecated `_attr_target_temperature`
+  and `_attr_temperature_unit`. On Home Assistant 2026.11 and newer it uses
+  `native_target_temperature` and `native_temperature_unit`, which removes the
+  deprecation warnings (the old names stop working in Home Assistant 2027.11).
+  Older releases keep using the previous attributes.
+
+### Added
+
+- Test for the reported target temperature and `climate.set_temperature`.
+
 ## [0.2.5] - 2026-12-07
 
 ### Changed
