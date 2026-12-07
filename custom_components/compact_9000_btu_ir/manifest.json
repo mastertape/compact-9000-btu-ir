@@ -4,6 +4,9 @@
   "after_dependencies": [
     "http"
   ],
+  "categories": [
+    "climate.heat_pumps_air_conditioning"
+  ],
   "codeowners": [
     "@mastertape"
   ],
