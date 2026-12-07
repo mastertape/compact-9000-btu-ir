@@ -6,6 +6,18 @@ This project follows a simple Keep a Changelog-style format.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-07
+
+First stable release. No functional change compared to 0.2.6.
+
+- Climate control with confirmed captures, the services `send_hex`,
+  `send_state` and `send_max_cool`, and a UI-serializable config flow.
+- Follows the current Home Assistant and HACS standards: `infrared`
+  dependency, `connectivity`, complete Apache 2.0 license, native temperature
+  attributes on Home Assistant 2026.11+, Hassfest, HACS validation and a pytest
+  suite in CI.
+- README no longer refers to v0.1.
+
 ## [0.2.6] - 2026-12-07
 
 ### Fixed
