@@ -106,7 +106,7 @@ Confirmed with local captures:
 
 - PEARL / Carlo Milano NX-7532-675
 - REV1_2016 remote
-- v0.1 climate control through Home Assistant and HomeKit
+- Climate control through Home Assistant and HomeKit
 
 Related search targets and candidates that need community confirmation:
 
@@ -139,9 +139,9 @@ The intended beginner path is:
 The proxy is only the transport. The AC protocol, captures, presets, checksums,
 and future receive-side state sync belong in this Home Assistant integration.
 
-## What v0.1 Provides
+## What It Provides
 
-- A rudimentary assumed-state Climate entity for Home Assistant dashboards,
+- An assumed-state Climate entity for Home Assistant dashboards,
   automations, and HomeKit bridging.
 - A bundled picon/entity picture for the climate entity.
 - `compact_9000_btu_ir.send_hex`
@@ -152,7 +152,7 @@ and future receive-side state sync belong in this Home Assistant integration.
 - Internal decode helpers for future receiver-side state sync.
 - Config-entry loading with YAML import, matching the Home Assistant 2026.6+
   custom-integration loading pattern.
-- No receiver-side state sync yet. v0.1 is intentionally optimistic because IR
+- No receiver-side state sync yet. The climate entity is intentionally optimistic because IR
   is one-way until listener support is added.
 
 ## Climate Entity
@@ -166,7 +166,7 @@ The bundled entity picture is served by the integration at
 use. Additional GitHub documentation artwork is kept in `docs/hero.png` and
 `docs/product.png`.
 
-Supported in v0.1:
+Supported:
 
 - HVAC modes: `off`, `cool`, `dry`, `fan_only`, `auto`
 - target temperature: 17-30 C in 1 C steps
@@ -229,13 +229,13 @@ documents the remote buttons `POWER`, `MODE`, `FAN`, `SWING`, `TIMER`, unit
 toggle, up/down, and child lock. It also documents four operating modes:
 `AUTO`, `COOL`, `FAN`, and `DRY`.
 
-For generated `send_state` frames, v0.1 only exposes fields that are both
+For generated `send_state` frames, the integration only exposes fields that are both
 captured and safe to encode: power, cool/off, 17-30 C, fan low/mid/high,
 vertical swing, the captured mode cycle, and the captured timer hours. The Carlo
 Milano manual documents the COOL setpoint range as 17-30 C, so the Home
 Assistant service validates against 17-30 C.
 
-For v0.1, generated states use byte 7 as `0x88`. The confirmed working
+Generated states use byte 7 as `0x88`. The confirmed working
 17 C / Fan High / Swing Off / Power On frame is
 `55 12 00 04 00 00 31 88 24`. Earlier captures included `0x80` and `0xC0` in
 byte 7; the meaning of those variants is not yet asserted here.
@@ -385,8 +385,8 @@ Current in-repository status:
 - Local brand images are included in
   `custom_components/compact_9000_btu_ir/brand/`.
 - Versioned GitHub releases should be used for installs and updates.
-- The repository is not yet in the HACS default repository list; use the custom
-  repository installation flow above for now.
+- Until the repository is listed in the HACS default repository list, use the
+  custom repository installation flow above.
 
 Note: Home Assistant 2026.3+ supports local brand images for custom
 integrations. The icon may still appear as `icon not available` in some HACS
@@ -521,7 +521,7 @@ Home Assistant service action is explicitly called.
 
 Home Assistant 2026.6 added infrared receiver support. The current Home
 Assistant infrared API exposes receiver subscription via `async_subscribe_receiver`
-and provides received raw timings through `InfraredReceivedSignal`. This v0.1
+and provides received raw timings through `InfraredReceivedSignal`. This
 integration includes local decode helpers for Compact 9000 BTU frames, but it does
 not yet create a receiver-bound entity. Receiver-based remote-control state sync
 is planned for a later climate-entity version.
