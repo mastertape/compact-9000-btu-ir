@@ -6,6 +6,22 @@ This project follows a simple Keep a Changelog-style format.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-16
+
+### Fixed
+
+- Restore the last climate setpoint in the configured Home Assistant display
+  unit and convert it to native Celsius before building an IR command. This
+  prevents an out-of-range temperature on Fahrenheit systems after restart,
+  including when turning the unit off before setting a new temperature.
+- Keep the default 24 °C setpoint when persisted temperature data is missing,
+  non-finite or out of range.
+
+### Added
+
+- Regression tests for restored Fahrenheit and Celsius setpoints, invalid
+  persisted values, and sending the first OFF command through a fake emitter.
+
 ## [1.0.0] - 2026-12-07
 
 First stable release. No functional change compared to 0.2.6.
