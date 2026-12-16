@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from math import isfinite
 from typing import Any
 
 from homeassistant.components.climate import (
@@ -27,6 +28,7 @@ from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreEntity
+from homeassistant.util.unit_conversion import TemperatureConverter
 
 from .const import (
     DEFAULT_EMITTER,
@@ -141,8 +143,21 @@ class Compact9000BtuClimate(RestoreEntity, ClimateEntity):
                 self._last_on_hvac_mode = restored_hvac_mode
 
         restored_temperature = last_state.attributes.get(ATTR_TEMPERATURE)
-        if isinstance(restored_temperature, (int, float)):
-            self._target_temp = int(round(restored_temperature))
+        # Home Assistant restores the displayed setpoint in its configured
+        # unit; the IR protocol always expects a whole degree Celsius.
+        if (
+            isinstance(restored_temperature, (int, float))
+            and not isinstance(restored_temperature, bool)
+            and isfinite(restored_temperature)
+        ):
+            temperature_c = TemperatureConverter.convert(
+                restored_temperature,
+                self.hass.config.units.temperature_unit,
+                UnitOfTemperature.CELSIUS,
+            )
+            target_temp = round(temperature_c)
+            if TEMP_MIN_C <= target_temp <= TEMP_MAX_C:
+                self._target_temp = target_temp
 
         restored_fan = last_state.attributes.get(ATTR_FAN_MODE)
         if restored_fan in self.fan_modes:
