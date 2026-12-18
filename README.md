@@ -45,7 +45,7 @@ into ESPHome.
 This project should stay:
 
 - beginner-friendly for people who just want to flash an IR proxy, install a
-  HACS custom repository, and add a climate entity
+  HACS integration, and add a climate entity
 - useful for HomeKit, Alexa, and Google Home through normal Home Assistant
   climate semantics
 - transparent for the community, with captured frames, decoding notes, and
@@ -130,7 +130,7 @@ The intended beginner path is:
    official ESPHome IR/RF proxy firmware.
 2. Adopt the proxy in ESPHome.
 3. Verify that Home Assistant shows an `infrared.*` transmitter entity.
-4. Install this repository in HACS as a custom integration.
+4. Search HACS for **Compact 9000 BTU IR** and download it.
 5. Restart Home Assistant.
 6. Add **Compact 9000 BTU IR** from Settings -> Devices & services.
 7. Select the `infrared.*` transmitter entity.
@@ -349,44 +349,42 @@ manufacturer without evidence.
 
 ## Installation
 
-Install this repository through HACS as a custom repository, or copy it into
-Home Assistant manually as a custom integration.
+### HACS (recommended)
 
-### HACS
+**Compact 9000 BTU IR** is in the HACS default catalog. No custom repository
+setup is needed.
 
-This repository is prepared for HACS and currently installs as a custom
-repository. In HACS:
+1. Open **HACS** from the Home Assistant sidebar.
+2. Search for **Compact 9000 BTU IR** and open the result.
+3. Select **Download** and confirm the download.
+4. Restart Home Assistant.
+5. Go to **Settings → Devices & services → Add integration** and select
+   **Compact 9000 BTU IR**.
+6. Select your `infrared.*` transmitter entity.
 
-1. Open HACS.
-2. Go to `Integrations`.
-3. Open the three-dot menu in the top right.
-4. Select `Custom repositories`.
-5. Add this repository URL:
+### HACS custom repository (fallback)
 
-   ```text
-   https://github.com/mastertape/compact-9000-btu-ir
-   ```
+If the integration does not appear in HACS search, you can still add it
+manually:
 
-6. Select category `Integration`.
-7. Download `Compact 9000 BTU IR`.
-8. Restart Home Assistant.
+1. In HACS, open the three-dot menu and select **Custom repositories**.
+2. Enter `https://github.com/mastertape/compact-9000-btu-ir`.
+3. Select **Integration** as the type and add the repository.
+4. Download **Compact 9000 BTU IR**, then follow steps 4–6 above.
 
-When the project is accepted into the HACS default repository list, it should
-also be discoverable by searching for **Compact 9000 BTU IR**, **Carlo Milano**,
-**electriQ Compact**, or related compatibility terms in HACS.
+If you do not use HACS, you can also copy the integration from a
+[versioned release](https://github.com/mastertape/compact-9000-btu-ir/releases)
+into Home Assistant's `custom_components` directory and follow steps 4–6 above.
 
 ### HACS Publication Status
 
-Current in-repository status:
-
+- Included in the [HACS default integration list](https://github.com/hacs/default/blob/master/integration).
 - HACS metadata is present in `hacs.json`.
 - The integration manifest includes the HACS-required metadata keys.
 - HACS validation and Hassfest GitHub Actions are included and passing.
 - Local brand images are included in
   `custom_components/compact_9000_btu_ir/brand/`.
 - Versioned GitHub releases should be used for installs and updates.
-- Until the repository is listed in the HACS default repository list, use the
-  custom repository installation flow above.
 
 Note: Home Assistant 2026.3+ supports local brand images for custom
 integrations. The icon may still appear as `icon not available` in some HACS
